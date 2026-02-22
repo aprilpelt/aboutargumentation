@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teaching Argumentation Essays | EDSC 4850</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #8a9a7b;
+    --sage-light: #c5cfbd;
+    --sage-pale: #e8ece4;
+    --sage-dark: #5e6e52;
+    --tan: #d4c5a9;
+    --tan-light: #f0ead8;
+    --tan-pale: #faf7f0;
+    --terra: #b56b4a;
+    --terra-dark: #8f4f33;
+    --terra-light: #d4956e;
+    --cream: #fdfbf7;
+    --accent-green: #8FAA4D;
+    --accent-coral: #F8977F;
+    --accent-gold: #F9C742;
+    --accent-olive: #9FB139;
+    --text-primary: #2c2c2c;
+    --text-secondary: #555;
+    --text-muted: #777;
+    --border: #d9d3c7;
+    --shadow: rgba(44, 44, 44, 0.08);
+    --radius: 6px;
+    --ann-genre: #2b6a4e;
+    --ann-genre-bg: #e6f2ec;
+    --ann-error: #a63d22;
+    --ann-error-bg: #fce8e3;
+    --ann-grade: #6b5b2b;
+    --ann-grade-bg: #f5f0dd;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+    background: var(--cream);
+    color: var(--text-primary);
+    line-height: 1.72;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  .page-header {
+    background: linear-gradient(135deg, var(--sage-dark) 0%, var(--sage) 60%, var(--sage-light) 100%);
+    padding: 2.5rem 1.5rem 2rem;
+    color: white;
+    position: relative;
+  }
+  .page-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--terra), var(--accent-gold), var(--terra));
+  }
+  .header-inner { max-width: 860px; margin: 0 auto; }
+  .page-header h1 {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 0.35rem;
+  }
+  .header-subtitle {
+    font-size: 1.05rem;
+    font-weight: 300;
+    opacity: 0.9;
+    margin-bottom: 0.75rem;
+  }
+  .header-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .badge-terra { background: var(--terra); color: white; }
+  .badge-gold { background: var(--accent-gold); color: var(--text-primary); }
+
+  /* LAYOUT */
+  .content-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 3rem;
+  }
+
+  /* SECTION */
+  .section { margin-top: 1.75rem; }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--terra);
+    margin-bottom: 0.25rem;
+  }
+  .section h2 {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 1.45rem;
+    color: var(--sage-dark);
+    margin-bottom: 0.85rem;
+    line-height: 1.3;
+  }
+  .section p { margin-bottom: 0.9rem; color: var(--text-secondary); }
+
+  /* DETAILS / SUMMARY */
+  details {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 0.85rem;
+    background: white;
+    box-shadow: 0 1px 3px var(--shadow);
+    overflow: hidden;
+  }
+  details[open] { box-shadow: 0 2px 8px var(--shadow); }
+  summary {
+    display: flex;
+    align-items: center;
+    padding: 0.9rem 1.2rem;
+    cursor: pointer;
+    user-select: none;
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    gap: 0.65rem;
+    list-style: none;
+    transition: background 0.15s;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: '\25B8';
+    font-size: 0.85rem;
+    color: var(--terra);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  details[open] > summary::before { transform: rotate(90deg); }
+  summary:hover { background: var(--tan-pale); }
+  summary .summary-badge {
+    background: var(--terra);
+    color: white;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.15rem 0.55rem;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .details-body {
+    padding: 0.25rem 1.25rem 1.25rem;
+    font-size: 0.93rem;
+    color: var(--text-secondary);
+    line-height: 1.72;
+  }
+  .details-body h3 {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 1.05rem;
+    color: var(--sage-dark);
+    margin: 1.25rem 0 0.5rem;
+  }
+  .details-body h3:first-child { margin-top: 0.5rem; }
+  .details-body h4 {
+    color: var(--sage-dark);
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin: 1rem 0 0.3rem;
+  }
+  .details-body p { margin-bottom: 0.85rem; }
+  .details-body ul, .details-body ol {
+    padding-left: 1.25rem;
+    margin: 0.35rem 0 0.85rem;
+  }
+  .details-body li { margin-bottom: 0.3rem; }
+
+  /* CALLOUT BOXES */
+  .callout {
+    padding: 1rem 1.2rem;
+    border-radius: 5px;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .callout.sage { background: var(--sage-pale); border-left: 3px solid var(--sage); }
+  .callout.sage strong { color: var(--sage-dark); }
+  .callout.warm { background: #fdf5ed; border-left: 3px solid var(--terra-light); }
+  .callout.warm strong { color: var(--terra-dark); }
+  .callout.gold { background: #fef9e7; border-left: 3px solid var(--accent-gold); }
+  .callout.gold strong { color: #7a6520; }
+
+  /* DEFINITION BOX */
+  .def-box {
+    background: var(--tan-pale);
+    border-left: 4px solid var(--terra);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin: 1rem 0;
+  }
+  .def-box .def-term {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    color: var(--terra-dark);
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+  }
+  .def-box p { color: var(--text-primary); margin-bottom: 0.6rem; }
+  .def-box p:last-child { margin-bottom: 0; }
+  .def-box .cite { font-size: 0.82rem; color: var(--text-muted); font-style: italic; }
+  .def-box ul { padding-left: 1.25rem; margin-top: 0.5rem; color: var(--text-primary); }
+  .def-box li { margin-bottom: 0.3rem; }
+
+  /* ARGUMENT STRUCTURE CARDS */
+  .structure-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+    margin: 1rem 0;
+    box-shadow: 0 1px 4px var(--shadow);
+    border-top: 3px solid var(--sage);
+  }
+  .structure-card.classical { border-top-color: var(--accent-green); }
+  .structure-card.rogerian { border-top-color: var(--accent-coral); }
+  .structure-card.toulmin { border-top-color: var(--accent-gold); }
+  .structure-card h4 {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.15rem;
+  }
+  .structure-card.classical h4 { color: #5a7a22; }
+  .structure-card.rogerian h4 { color: #b85a42; }
+  .structure-card.toulmin h4 { color: #8a7020; }
+  .structure-card .origin {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 0.65rem;
+  }
+  .structure-card p { margin-bottom: 0.65rem; font-size: 0.92rem; }
+  .structure-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.75rem 0;
+    align-items: center;
+  }
+  .step-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .classical .step-pill { background: #eef4de; color: #4a6a1a; }
+  .rogerian .step-pill { background: #fde8e3; color: #8a3a28; }
+  .toulmin .step-pill { background: #fef4d6; color: #6a5510; }
+  .step-arrow { font-size: 0.7rem; color: var(--text-muted); margin: 0 0.1rem; }
+  .best-for {
+    background: var(--tan-pale);
+    padding: 0.6rem 0.85rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+  }
+  .best-for strong { color: var(--sage-dark); }
+
+  /* COMPARISON TABLE */
+  .compare-table-wrapper {
+    overflow-x: auto;
+    margin: 1.25rem 0;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    background: white;
+    min-width: 500px;
+  }
+  .compare-table thead th {
+    padding: 0.65rem 0.85rem;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 2px solid var(--border);
+    color: var(--text-primary);
+    background: var(--tan-pale);
+  }
+  .compare-table td {
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+
+  /* FLIP CARDS */
+  .flip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+  }
+  .flip-card {
+    perspective: 800px;
+    height: 160px;
+    cursor: pointer;
+    outline: none;
+  }
+  .flip-card:focus-visible {
+    outline: 2px solid var(--terra);
+    outline-offset: 2px;
+    border-radius: 5px;
+  }
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+  .flip-card-front, .flip-card-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem;
+    text-align: center;
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+  }
+  .flip-card-front { background: white; }
+  .flip-card-front h5 {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 0.95rem;
+    color: var(--sage-dark);
+    margin-bottom: 0.2rem;
+  }
+  .flip-card-front .tap-hint {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 0.35rem;
+  }
+  .flip-card-back {
+    background: var(--sage-dark);
+    color: white;
+    transform: rotateY(180deg);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    border-color: var(--sage-dark);
+  }
+  .flip-card-back .back-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.7;
+    margin-bottom: 0.3rem;
+  }
+  .flip-card.fc-green .flip-card-front { border-color: var(--accent-green); }
+  .flip-card.fc-green .flip-card-front h5 { color: #5a7a22; }
+  .flip-card.fc-green .flip-card-back { background: #5a7a22; border-color: #5a7a22; }
+  .flip-card.fc-coral .flip-card-front { border-color: var(--accent-coral); }
+  .flip-card.fc-coral .flip-card-front h5 { color: #b85a42; }
+  .flip-card.fc-coral .flip-card-back { background: #b85a42; border-color: #b85a42; }
+  .flip-card.fc-gold .flip-card-front { border-color: var(--accent-gold); }
+  .flip-card.fc-gold .flip-card-front h5 { color: #8a7020; }
+  .flip-card.fc-gold .flip-card-back { background: #8a7020; border-color: #8a7020; }
+
+  /* SELF-CHECK QUIZ */
+  .self-check {
+    background: var(--tan-pale);
+    border: 1px solid var(--tan);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+    margin: 1.5rem 0;
+  }
+  .self-check-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+  .self-check-icon {
+    background: var(--accent-gold);
+    color: var(--text-primary);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .self-check-header h4 {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+  }
+  .self-check p.sc-question {
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+  .sc-options { list-style: none; padding: 0; margin: 0; }
+  .sc-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.65rem 1rem;
+    margin-bottom: 0.4rem;
+    border: 1.5px solid var(--border);
+    border-radius: 5px;
+    background: white;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1.5;
+  }
+  .sc-option:hover { border-color: var(--sage); background: var(--sage-pale); }
+  .sc-option:focus-visible { outline: 2px solid var(--terra); outline-offset: 1px; }
+  .sc-option.correct {
+    border-color: var(--accent-green);
+    background: #eef4de;
+    color: #3a5a12;
+    font-weight: 600;
+  }
+  .sc-option.incorrect {
+    border-color: var(--accent-coral);
+    background: #fde8e3;
+    color: #6a2a1a;
+    opacity: 0.8;
+  }
+  .sc-option.disabled { pointer-events: none; }
+  .sc-feedback {
+    display: none;
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 5px;
+    font-size: 0.87rem;
+    line-height: 1.55;
+  }
+  .sc-feedback.correct-fb { background: #eef4de; border-left: 3px solid var(--accent-green); color: #3a5a12; }
+  .sc-feedback.incorrect-fb { background: #fde8e3; border-left: 3px solid var(--accent-coral); color: #6a2a1a; }
+  .sc-feedback.show { display: block; }
+
+  /* REFLECTION PAUSE */
+  .reflection {
+    background: linear-gradient(135deg, var(--sage-pale), var(--tan-pale));
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+    margin: 1.5rem 0;
+    border: 1px solid var(--sage-light);
+  }
+  .reflection h4 {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 0.95rem;
+    color: var(--sage-dark);
+    margin-bottom: 0.5rem;
+  }
+  .reflection p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.5rem; }
+  .reflection p:last-child { margin-bottom: 0; }
+  .reflection em { color: var(--terra-dark); }
+
+  /* PROMPT BOX */
+  .prompt-box {
+    background: white;
+    border: 2px solid var(--sage);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin: 1.25rem 0;
+    position: relative;
+  }
+  .prompt-box::before {
+    content: 'ESSAY PROMPT';
+    position: absolute;
+    top: -0.65rem;
+    left: 1rem;
+    background: var(--sage);
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.15rem 0.6rem;
+    border-radius: 3px;
+  }
+  .prompt-box p {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+    margin-bottom: 0;
+  }
+  .prompt-notes {
+    margin-top: 0.85rem;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    font-style: italic;
+    border-top: 1px solid var(--border);
+    padding-top: 0.75rem;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  /* STANDARDS */
+  .standards-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+    margin: 0.85rem 0;
+    box-shadow: 0 1px 4px var(--shadow);
+  }
+  .standard-code { font-weight: 700; color: var(--terra); font-size: 0.88rem; margin-bottom: 0.2rem; }
+  .standard-text { color: var(--text-primary); font-size: 0.92rem; line-height: 1.6; }
+  .standard-indicators {
+    margin-top: 0.65rem;
+    padding-left: 1.15rem;
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .standard-indicators li { margin-bottom: 0.3rem; }
+
+  /* MODEL ESSAY */
+  .essay-container {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 2px 8px var(--shadow);
+    margin: 1.25rem 0;
+  }
+  .essay-header {
+    background: var(--sage-pale);
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .essay-title-area h4 {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 1rem;
+    color: var(--sage-dark);
+  }
+  .essay-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.1rem; }
+  .essay-controls { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .toggle-btn {
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+    border: 1.5px solid;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Source Sans 3', sans-serif;
+    background: white;
+  }
+  .toggle-btn.genre { border-color: var(--ann-genre); color: var(--ann-genre); }
+  .toggle-btn.genre.active, .toggle-btn.genre:hover { background: var(--ann-genre); color: white; }
+  .toggle-btn.error { border-color: var(--ann-error); color: var(--ann-error); }
+  .toggle-btn.error.active, .toggle-btn.error:hover { background: var(--ann-error); color: white; }
+  .toggle-btn.grade { border-color: var(--ann-grade); color: var(--ann-grade); }
+  .toggle-btn.grade.active, .toggle-btn.grade:hover { background: var(--ann-grade); color: white; }
+  .essay-body {
+    padding: 1.5rem 1.75rem;
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 0.92rem;
+    line-height: 2;
+    color: var(--text-primary);
+  }
+  .essay-body p { margin-bottom: 1.15rem; text-indent: 2rem; }
+  .essay-body p:first-child { text-indent: 0; }
+  .essay-body p:last-child { margin-bottom: 0; }
+
+  .ann-legend {
+    background: var(--tan-pale);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.75rem 1.1rem;
+    margin: 0.85rem 0 0.5rem;
+    font-size: 0.82rem;
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .ann-legend .legend-title { font-weight: 700; color: var(--text-primary); font-size: 0.78rem; }
+  .legend-item { display: flex; align-items: center; gap: 0.35rem; }
+  .legend-swatch {
+    width: 13px; height: 13px;
+    border-radius: 3px;
+    border: 1.5px solid;
+  }
+  .legend-swatch.genre { background: var(--ann-genre-bg); border-color: var(--ann-genre); }
+  .legend-swatch.error { background: var(--ann-error-bg); border-color: var(--ann-error); }
+  .legend-swatch.grade { background: var(--ann-grade-bg); border-color: var(--ann-grade); }
+
+  .ann {
+    position: relative;
+    cursor: pointer;
+    border-radius: 2px;
+    padding: 0 2px;
+    transition: background 0.2s;
+  }
+  .ann.genre-f { background: transparent; border-bottom: 2px solid transparent; }
+  .ann.genre-f.vis { background: var(--ann-genre-bg); border-bottom-color: var(--ann-genre); }
+  .ann.error-f { background: transparent; border-bottom: 2px solid transparent; }
+  .ann.error-f.vis { background: var(--ann-error-bg); border-bottom-color: var(--ann-error); }
+  .ann.grade-f { background: transparent; border-bottom: 2px solid transparent; }
+  .ann.grade-f.vis { background: var(--ann-grade-bg); border-bottom-color: var(--ann-grade); }
+  .ann-tip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text-primary);
+    color: white;
+    padding: 0.55rem 0.85rem;
+    border-radius: 5px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    min-width: 210px;
+    max-width: 300px;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    text-indent: 0;
+  }
+  .ann-tip::after {
+    content: '';
+    position: absolute;
+    top: 100%; left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--text-primary);
+  }
+  .ann.vis:hover .ann-tip,
+  .ann.vis:focus .ann-tip { display: block; }
+  .tip-label {
+    font-weight: 700;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+    opacity: 0.8;
+  }
+  .tip-label.g { color: #7cd4a8; }
+  .tip-label.e { color: #f5a090; }
+  .tip-label.b { color: #e0d49a; }
+
+  /* RUBRIC */
+  .rubric-wrap {
+    overflow-x: auto;
+    margin: 1.25rem 0;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 4px var(--shadow);
+  }
+  .rubric {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    background: white;
+    min-width: 650px;
+  }
+  .rubric thead th {
+    background: var(--sage);
+    color: white;
+    padding: 0.65rem 0.85rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 2px solid var(--sage-dark);
+  }
+  .rubric thead th:first-child { background: var(--sage-dark); min-width: 110px; }
+  .rubric td {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+  .rubric tr:last-child td { border-bottom: none; }
+  .rubric td:first-child {
+    font-weight: 700;
+    color: var(--sage-dark);
+    background: var(--sage-pale);
+    font-size: 0.8rem;
+  }
+  .rubric tr:nth-child(even) td:not(:first-child) { background: var(--tan-pale); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .page-header h1 { font-size: 1.5rem; }
+    .page-header { padding: 2rem 1.25rem 1.5rem; }
+    .content-wrapper { padding: 0.75rem 1rem 2rem; }
+    .essay-body { padding: 1rem; font-size: 0.88rem; }
+    .essay-header { flex-direction: column; align-items: flex-start; }
+    .essay-controls { width: 100%; }
+    .toggle-btn { flex: 1; text-align: center; min-width: 0; }
+    .flip-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.6rem; }
+    .flip-card { height: 150px; }
+    .ann-legend { flex-direction: column; gap: 0.35rem; align-items: flex-start; }
+    .structure-steps { gap: 0.25rem; }
+    .step-pill { font-size: 0.72rem; padding: 0.2rem 0.5rem; }
+    summary { font-size: 0.92rem; padding: 0.8rem 1rem; }
+    .details-body { padding: 0.25rem 1rem 1rem; font-size: 0.88rem; }
+    .self-check { padding: 1rem; }
+    .sc-option { padding: 0.55rem 0.85rem; font-size: 0.85rem; }
+    .prompt-box { padding: 1.25rem 1rem; }
+    .prompt-box p { font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="header-inner">
+    <h1>Teaching Argumentation Essays</h1>
+    <div class="header-subtitle">Understanding how writers make and defend claims through evidence-based reasoning</div>
+    <div class="header-badges">
+      <span class="badge badge-terra">Model Essay: Grade 9 / English 1</span>
+      <span class="badge badge-gold">Interactive Learning Page</span>
+    </div>
+  </div>
+</header>
+
+<div class="content-wrapper">
+
+  <!-- ORIENTATION -->
+  <div class="section">
+    <div class="section-label">Getting Started</div>
+    <h2>How to Use This Page</h2>
+    <p>This page walks you through the argumentation essay genre &mdash; what it is, how different argument structures work, what it looks like in a student essay, and how to design instruction that builds toward it. Sections are <strong>collapsible</strong>, so open them at your own pace. You'll find self-checks along the way to test your understanding.</p>
+    <div class="callout gold">
+      <strong>What you'll do here:</strong> Explore three approaches to argument structure, study an annotated B-level model essay, examine a standards-aligned rubric, and review a scaffolded 4-week instruction plan. Interactive elements will prompt you to pause, reflect, and apply what you're learning.
+    </div>
+  </div>
+
+  <!-- WHAT IS ARGUMENTATION? -->
+  <details open>
+    <summary>What Is an Argumentation Essay?</summary>
+    <div class="details-body">
+      <div class="def-box">
+        <div class="def-term">Argumentation</div>
+        <p>A genre of writing in which a writer presents a <strong>claim</strong>, supports it with <strong>evidence</strong> and <strong>reasoning</strong>, anticipates <strong>opposing views</strong>, and responds to those views &mdash; all in service of persuading a thoughtful audience to accept the writer's position as reasonable.</p>
+        <p>Argumentation is not the same as "having an argument." In academic writing, argumentation is a structured way of thinking and communicating. It appears across many kinds of writing &mdash; reports, analysis, persuasion, research papers &mdash; making it one of the most transferable skills students can develop.</p>
+      </div>
+
+      <h3>Why Does Argumentation Develop Thinkers and Writers?</h3>
+      <p>Teaching argumentation goes far beyond preparing students for a test. When students learn to argue well, they learn to <em>think</em> well. An overemphasis on form alone &mdash; like the five-paragraph theme &mdash; can undervalue the thinking processes that help writers produce reasonable, substantive texts.</p>
+
+      <div class="callout warm">
+        <strong>From research to practice:</strong> Hillocks (2002, 2005) found that many state writing assessments reward organizational scaffolding rather than genuine reasoning. A structured process approach to argumentation teaches students the <em>thinking</em> behind effective writing &mdash; not just the formatting.
+      </div>
+
+      <p>When students practice constructing claims, examining evidence, warranting their reasoning, and anticipating counterarguments, they develop transferable reasoning skills applicable across disciplines: science, history, health, civic participation, and everyday decision-making.</p>
+
+      <h3>What Is a Structured Process Approach?</h3>
+
+      <div class="def-box">
+        <div class="def-term">The Structured Process Approach</div>
+        <p>An instructional method in which the <strong>teacher designs a sequence of activities</strong> that help students discover and practice the thinking processes behind a genre of writing &mdash; moving from accessible, low-stakes tasks toward complex, independent production.</p>
+        <p>Rather than assigning a prompt and hoping for the best, the structured process approach <strong>builds students' procedural knowledge</strong>: the step-by-step reasoning that experienced writers use but rarely make visible. Key features include:</p>
+        <ul>
+          <li><strong>Teacher-designed activities</strong> that scaffold thinking (not just formatting)</li>
+          <li><strong>Student-centered, inductive learning</strong> &mdash; students discover patterns and principles through doing</li>
+          <li><strong>High social interaction</strong> &mdash; small-group work, peer discussion, collaborative problem-solving</li>
+          <li><strong>Progression from accessible to complex</strong> &mdash; gateway activities that build toward the final task</li>
+        </ul>
+        <p class="cite">Based on the instructional framework in Smagorinsky et al.; see also Hillocks, 1986, 1995.</p>
+      </div>
+
+      <div class="callout sage">
+        <strong>Backward Design connection:</strong> We start with the destination. If our goal is students who can construct and defend evidence-based arguments, our assessments must ask them to <em>do</em> that &mdash; and our instruction must scaffold the thinking skills they need to get there.
+      </div>
+    </div>
+  </details>
+
+  <!-- THREE APPROACHES -->
+  <details>
+    <summary>Three Approaches to Argument Structure</summary>
+    <div class="details-body">
+      <p>There is more than one way to structure an argument. Different situations call for different approaches. Understanding three major traditions gives you &mdash; and eventually your students &mdash; a richer toolkit for persuasive writing.</p>
+
+      <div class="structure-card classical">
+        <h4>Classical (Aristotelian) Argument</h4>
+        <div class="origin">Rooted in Aristotle's Rhetoric (4th century BCE)</div>
+        <p>The classical model is the oldest and most direct approach to persuasion. The writer takes a clear position and builds the strongest possible case, using logical reasoning (<em>logos</em>), credibility (<em>ethos</em>), and emotional appeal (<em>pathos</em>) to convince the audience. The opposing view is acknowledged only to be dismantled.</p>
+        <div class="structure-steps">
+          <span class="step-pill">Introduction</span><span class="step-arrow">&rarr;</span>
+          <span class="step-pill">Background</span><span class="step-arrow">&rarr;</span>
+          <span class="step-pill">Thesis / Claim</span><span class="step-arrow">&rarr;</span>
+          <span class="step-pill">Proof</span><span class="step-arrow">&rarr;</span>
+          <span class="step-pill">Refutation</span><span class="step-arrow">&rarr;</span>
+          <span class="step-pill">Conclusion</span>
+        </div>
+        <div class="best-for">
+          <strong>Best for:</strong> Clear-cut issues where the audience is neutral or persuadable, debate-style contexts, and topics where the writer has strong evidence to present a dominant case.
+        </div>
+        <p style="margin-top: 0.75rem; font-size: 0.88rem;"><strong>Classroom example:</strong> A student argues that the school should switch to a four-day week, marshaling research on academic performance, teacher retention, and cost savings, then dismantling the counterargument that students would fall behind.</p>
+      </div>
+
+      <div class="structure-card rogerian">
+        <h4>Rogerian Argument</h4>
+        <div class="origin">Based on Carl Rogers' communication theory (1951)</div>
+        <p>The Rogerian model prioritizes <strong>empathy and common ground</strong> over dominance. Instead of demolishing the opposition, the writer demonstrates genuine understanding of the other side's perspective before presenting their own &mdash; aiming for a solution that respects both viewpoints. This approach reduces defensiveness and builds trust.</p>
+        <div class="structure-steps">
+          <span class="step-pill">Introduction of Problem</span><span class="step-arrow">&rarr;</span>
+          <span class="step-pill">Opposing View (Fairly Stated)</span><span class="step-arrow">&rarr;</span>
+          <span class="step-pill">Statement of Understanding</span><span class="step-arrow">&rarr;</span>
+          <span class="step-pill">Writer's Position</span><span class="step-arrow">&rarr;</span>
+          <span class="step-pill">Common Ground / Compromise</span>
+        </div>
+        <div class="best-for">
+          <strong>Best for:</strong> Polarized topics, hostile or divided audiences, issues where compromise is possible, and situations where maintaining a relationship matters more than "winning."
+        </div>
+        <p style="margin-top: 0.75rem; font-size: 0.88rem;"><strong>Classroom example:</strong> A student writes about cell phone use in schools, first acknowledging parents' safety concerns and students' attachment to their devices, then proposing a policy that allows limited use during specific times &mdash; aiming for a solution all parties could accept.</p>
+      </div>
+
+      <div class="structure-card toulmin">
+        <h4>Toulmin Argument</h4>
+        <div class="origin">Based on Stephen Toulmin's The Uses of Argument (1958)</div>
+        <p>The Toulmin model focuses on the <strong>logical architecture of an argument</strong> &mdash; breaking it into component parts that can each be examined and strengthened. Its defining feature is the <strong>warrant</strong>: the explicit reasoning that connects evidence to a claim. This makes it especially useful in academic and analytical writing, where the "why" behind the evidence matters as much as the evidence itself.</p>
+        <div class="structure-steps">
+          <span class="step-pill">Claim</span><span class="step-arrow">&rarr;</span>
+          <span class="step-pill">Grounds</span><span class="step-arrow">&rarr;</span>
+          <span class="step-pill">Warrant</span><span class="step-arrow">&rarr;</span>
+          <span class="step-pill">Backing</span><span class="step-arrow">&rarr;</span>
+          <span class="step-pill">Rebuttal</span><span class="step-arrow">&rarr;</span>
+          <span class="step-pill">Response</span>
+        </div>
+        <div class="best-for">
+          <strong>Best for:</strong> Complex topics requiring evidence-based reasoning, academic research papers, analytical essays, and any context where the writer needs to make their logic transparent and testable.
+        </div>
+        <p style="margin-top: 0.75rem; font-size: 0.88rem;"><strong>Classroom example:</strong> A student claims AI should be allowed in schools, citing Pew Research data (grounds), explaining that widespread teacher adoption suggests real benefits (warrant), and acknowledging cheating concerns (rebuttal) before responding with evidence about successful AI-use policies (response).</p>
+      </div>
+
+      <h3>Comparing the Three Approaches</h3>
+      <div class="compare-table-wrapper">
+        <table class="compare-table">
+          <thead><tr><th></th><th>Classical</th><th>Rogerian</th><th>Toulmin</th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight:700;color:var(--sage-dark);">Primary goal</td><td>Persuade through the strongest case</td><td>Find common ground and reduce defensiveness</td><td>Build a logically transparent argument</td></tr>
+            <tr><td style="font-weight:700;color:var(--sage-dark);">Relationship to opposing view</td><td>Acknowledge and dismantle</td><td>Empathize and incorporate</td><td>Acknowledge, rebut, and respond</td></tr>
+            <tr><td style="font-weight:700;color:var(--sage-dark);">Distinguishing feature</td><td>Logos, ethos, and pathos appeals</td><td>Empathy and compromise</td><td>Warrants (explicit "why" reasoning)</td></tr>
+            <tr><td style="font-weight:700;color:var(--sage-dark);">Best audience</td><td>Neutral or persuadable</td><td>Hostile or divided</td><td>Analytical or academic</td></tr>
+            <tr><td style="font-weight:700;color:var(--sage-dark);">Student skill developed</td><td>Confident advocacy and rhetorical strategy</td><td>Empathy, nuance, and diplomatic writing</td><td>Logical reasoning and evidence analysis</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SELF-CHECK: Identify the structure -->
+      <div class="self-check" id="sc1a">
+        <div class="self-check-header">
+          <div class="self-check-icon">&#10003;</div>
+          <h4>Self-Check: Name That Structure</h4>
+        </div>
+        <p class="sc-question">Read this excerpt from a student essay: <em>"While many parents believe year-round schooling would disrupt family vacations and childcare routines &mdash; concerns that are completely understandable given how deeply summer break is woven into American family life &mdash; both sides ultimately want the same thing: an education system that sets children up for long-term success. A modified calendar with shorter, more frequent breaks could honor families' need for flexibility while reducing the learning loss that hurts students most."</em> Which argument structure is this student using?</p>
+        <div class="sc-options">
+          <button class="sc-option" onclick="checkAnswer(this,'sc1a',false)"><strong>A)</strong> Classical &mdash; the student is building the strongest possible case</button>
+          <button class="sc-option" onclick="checkAnswer(this,'sc1a',true)"><strong>B)</strong> Rogerian &mdash; the student is empathizing with the opposition and proposing a compromise</button>
+          <button class="sc-option" onclick="checkAnswer(this,'sc1a',false)"><strong>C)</strong> Toulmin &mdash; the student is connecting evidence to a claim through explicit warrants</button>
+        </div>
+        <div class="sc-feedback correct-fb" id="sc1a-correct"><strong>Yes!</strong> The telltale signs of a Rogerian approach are all here: the writer restates the opposing view fairly ("concerns that are completely understandable"), identifies a shared value ("both sides ultimately want the same thing"), and proposes a compromise rather than declaring a winner. This is empathy-first persuasion.</div>
+        <div class="sc-feedback incorrect-fb" id="sc1a-incorrect"><strong>Look again.</strong> Notice how the writer treats the opposing view: instead of dismantling it (Classical) or connecting evidence to a claim through warrants (Toulmin), the student <em>validates</em> the opposition's concerns, finds a shared goal, and proposes a middle-ground solution. That empathy-first, compromise-oriented approach is the hallmark of a <strong>Rogerian</strong> argument.</div>
+      </div>
+
+      <h3>Key Terms Across All Three Structures</h3>
+      <p>Tap or click each card to flip it and reveal the definition. These are the building blocks your students will need to construct effective arguments.</p>
+
+      <div class="flip-grid">
+        <div class="flip-card fc-gold" tabindex="0" role="button" aria-label="Flip card: Claim. Tap to reveal definition."><div class="flip-card-inner"><div class="flip-card-front"><h5>Claim</h5><span class="tap-hint">tap to flip</span></div><div class="flip-card-back"><div class="back-label">Definition</div>The writer's main assertion or arguable position on an issue.</div></div></div>
+        <div class="flip-card fc-gold" tabindex="0" role="button" aria-label="Flip card: Grounds. Tap to reveal definition."><div class="flip-card-inner"><div class="flip-card-front"><h5>Grounds</h5><span class="tap-hint">tap to flip</span></div><div class="flip-card-back"><div class="back-label">Definition</div>Data, examples, or evidence used to support the claim. (Toulmin)</div></div></div>
+        <div class="flip-card fc-gold" tabindex="0" role="button" aria-label="Flip card: Warrant. Tap to reveal definition."><div class="flip-card-inner"><div class="flip-card-front"><h5>Warrant</h5><span class="tap-hint">tap to flip</span></div><div class="flip-card-back"><div class="back-label">Definition</div>The reasoning that explains <em>why</em> the evidence supports the claim. (Toulmin)</div></div></div>
+        <div class="flip-card fc-gold" tabindex="0" role="button" aria-label="Flip card: Backing. Tap to reveal definition."><div class="flip-card-inner"><div class="flip-card-front"><h5>Backing</h5><span class="tap-hint">tap to flip</span></div><div class="flip-card-back"><div class="back-label">Definition</div>Additional support that strengthens the warrant itself. (Toulmin)</div></div></div>
+        <div class="flip-card fc-green" tabindex="0" role="button" aria-label="Flip card: Logos. Tap to reveal definition."><div class="flip-card-inner"><div class="flip-card-front"><h5>Logos</h5><span class="tap-hint">tap to flip</span></div><div class="flip-card-back"><div class="back-label">Definition</div>Persuasion through logic, facts, and structured reasoning. (Classical)</div></div></div>
+        <div class="flip-card fc-green" tabindex="0" role="button" aria-label="Flip card: Ethos. Tap to reveal definition."><div class="flip-card-inner"><div class="flip-card-front"><h5>Ethos</h5><span class="tap-hint">tap to flip</span></div><div class="flip-card-back"><div class="back-label">Definition</div>Persuasion through the writer's credibility, trustworthiness, and authority. (Classical)</div></div></div>
+        <div class="flip-card fc-green" tabindex="0" role="button" aria-label="Flip card: Pathos. Tap to reveal definition."><div class="flip-card-inner"><div class="flip-card-front"><h5>Pathos</h5><span class="tap-hint">tap to flip</span></div><div class="flip-card-back"><div class="back-label">Definition</div>Persuasion through emotional connection &mdash; values, stories, vivid language. (Classical)</div></div></div>
+        <div class="flip-card fc-coral" tabindex="0" role="button" aria-label="Flip card: Common Ground. Tap to reveal definition."><div class="flip-card-inner"><div class="flip-card-front"><h5>Common Ground</h5><span class="tap-hint">tap to flip</span></div><div class="flip-card-back"><div class="back-label">Definition</div>Shared values or goals both sides agree on &mdash; the foundation of a Rogerian compromise.</div></div></div>
+        <div class="flip-card fc-coral" tabindex="0" role="button" aria-label="Flip card: Counterclaim. Tap to reveal definition."><div class="flip-card-inner"><div class="flip-card-front"><h5>Counterclaim</h5><span class="tap-hint">tap to flip</span></div><div class="flip-card-back"><div class="back-label">Definition</div>An opposing argument that the writer must acknowledge and address &mdash; used in all three structures.</div></div></div>
+        <div class="flip-card fc-coral" tabindex="0" role="button" aria-label="Flip card: Rebuttal. Tap to reveal definition."><div class="flip-card-inner"><div class="flip-card-front"><h5>Rebuttal</h5><span class="tap-hint">tap to flip</span></div><div class="flip-card-back"><div class="back-label">Definition</div>The writer's direct response to a counterclaim, defending the original position with evidence or logic.</div></div></div>
+        <div class="flip-card fc-gold" tabindex="0" role="button" aria-label="Flip card: Qualifier. Tap to reveal definition."><div class="flip-card-inner"><div class="flip-card-front"><h5>Qualifier</h5><span class="tap-hint">tap to flip</span></div><div class="flip-card-back"><div class="back-label">Definition</div>Words that limit a claim's scope ("most," "often," "in many cases") &mdash; adding nuance. (Toulmin)</div></div></div>
+      </div>
+
+      <div class="self-check" id="sc1">
+        <div class="self-check-header">
+          <div class="self-check-icon">&#10003;</div>
+          <h4>Self-Check: Which Structure?</h4>
+        </div>
+        <p class="sc-question">A student is writing to the school board about redesigning the cafeteria menu. Parents are strongly against change because they worry costs will rise, and administrators are divided. Which argument structure would likely be <em>most</em> effective?</p>
+        <div class="sc-options">
+          <button class="sc-option" onclick="checkAnswer(this,'sc1',false)"><strong>A)</strong> Classical &mdash; present the strongest case for change and dismantle the opposition</button>
+          <button class="sc-option" onclick="checkAnswer(this,'sc1',true)"><strong>B)</strong> Rogerian &mdash; acknowledge parents' cost concerns first, then propose a compromise</button>
+          <button class="sc-option" onclick="checkAnswer(this,'sc1',false)"><strong>C)</strong> Toulmin &mdash; lay out evidence with explicit warrants and backing</button>
+        </div>
+        <div class="sc-feedback correct-fb" id="sc1-correct"><strong>That's right!</strong> When the audience is hostile or divided, the Rogerian approach reduces defensiveness by demonstrating empathy before presenting your position. The student would show they understand parents' budget concerns, then propose a solution that addresses costs while improving nutrition &mdash; finding common ground rather than battling for dominance.</div>
+        <div class="sc-feedback incorrect-fb" id="sc1-incorrect"><strong>Not quite.</strong> Think about the audience: parents are <em>strongly against</em> change. A combative approach (Classical) or a purely evidence-focused approach (Toulmin) might increase resistance. When the audience is hostile or divided, the <strong>Rogerian</strong> approach works best &mdash; it reduces defensiveness by empathizing with the opposition before presenting a compromise both sides can accept.</div>
+      </div>
+
+      <!-- SELF-CHECK: Classical scenario -->
+      <div class="self-check" id="sc1b">
+        <div class="self-check-header">
+          <div class="self-check-icon">&#10003;</div>
+          <h4>Self-Check: Classical in Action</h4>
+        </div>
+        <p class="sc-question">A student is preparing to argue in a class debate that schools should eliminate letter grades in favor of narrative evaluations. The audience is their classmates, who are open-minded but unconvinced. Which combination of classical appeals would be <em>most</em> effective?</p>
+        <div class="sc-options">
+          <button class="sc-option" onclick="checkAnswer(this,'sc1b',false)"><strong>A)</strong> <em>Pathos</em> only &mdash; tell an emotional story about a student crushed by a bad grade</button>
+          <button class="sc-option" onclick="checkAnswer(this,'sc1b',true)"><strong>B)</strong> <em>Logos</em> leading, supported by <em>ethos</em> and <em>pathos</em> &mdash; present research data, cite education experts, and include a relatable student scenario</button>
+          <button class="sc-option" onclick="checkAnswer(this,'sc1b',false)"><strong>C)</strong> <em>Ethos</em> only &mdash; quote as many experts as possible</button>
+          <button class="sc-option" onclick="checkAnswer(this,'sc1b',false)"><strong>D)</strong> <em>Logos</em> only &mdash; present statistics and leave emotion out entirely</button>
+        </div>
+        <div class="sc-feedback correct-fb" id="sc1b-correct"><strong>Exactly.</strong> The classical model works best when all three appeals work together. Leading with <em>logos</em> (research and data) builds a rational foundation, <em>ethos</em> (credible sources) establishes trustworthiness, and a well-placed <em>pathos</em> moment (a relatable scenario) makes the argument emotionally resonant without being manipulative. Strong classical arguments don't rely on a single appeal &mdash; they layer all three strategically.</div>
+        <div class="sc-feedback incorrect-fb" id="sc1b-incorrect"><strong>Not quite.</strong> Relying on a single appeal &mdash; even a strong one &mdash; leaves an argument vulnerable. Emotion alone (pathos) can feel manipulative, authority alone (ethos) can feel impersonal, and data alone (logos) can feel dry. The power of the classical model is that it <strong>layers all three appeals</strong>: lead with evidence, support with credibility, and connect emotionally. That combination is what makes classical argumentation persuasive.</div>
+      </div>
+
+      <!-- SELF-CHECK: Identifying Toulmin elements in a passage -->
+      <div class="self-check" id="sc1c">
+        <div class="self-check-header">
+          <div class="self-check-icon">&#10003;</div>
+          <h4>Self-Check: Spot the Missing Element</h4>
+        </div>
+        <p class="sc-question">Read this student passage: <em>"According to the National Sleep Foundation, only 15% of teenagers get the recommended 8&ndash;10 hours of sleep on school nights. Therefore, schools should adopt later start times."</em> The student has a claim and grounds. What critical Toulmin element is missing?</p>
+        <div class="sc-options">
+          <button class="sc-option" onclick="checkAnswer(this,'sc1c',false)"><strong>A)</strong> Backing &mdash; the student needs more sources</button>
+          <button class="sc-option" onclick="checkAnswer(this,'sc1c',true)"><strong>B)</strong> Warrant &mdash; the student never explains <em>why</em> sleep deprivation data supports later start times</button>
+          <button class="sc-option" onclick="checkAnswer(this,'sc1c',false)"><strong>C)</strong> Qualifier &mdash; the student needs to say "most" instead of making a universal claim</button>
+          <button class="sc-option" onclick="checkAnswer(this,'sc1c',false)"><strong>D)</strong> Rebuttal &mdash; the student hasn't addressed a counterclaim</button>
+        </div>
+        <div class="sc-feedback correct-fb" id="sc1c-correct"><strong>Spot on!</strong> The student jumps from evidence (the sleep statistic) straight to a claim (later start times) without explaining the logical bridge between them. The missing <strong>warrant</strong> would sound something like: <em>"Because early start times force teens to wake before their bodies are biologically ready, they arrive at school too sleep-deprived to learn effectively &mdash; a problem a later start could directly address."</em> This is the most commonly missing Toulmin element in student writing, and teaching students to make their warrants explicit is one of the highest-impact moves you can make.</div>
+        <div class="sc-feedback incorrect-fb" id="sc1c-incorrect"><strong>Close, but the most critical gap is the warrant.</strong> While a rebuttal and qualifier would strengthen the argument, the immediate problem is that the student leaps from data to claim without explaining the connection. The <strong>warrant</strong> is the "why" &mdash; the reasoning that explains how sleep deprivation data logically supports the conclusion that start times should change. Without it, the reader has to fill in the logic themselves, which weakens the argument.</div>
+      </div>
+
+      <div class="reflection">
+        <h4>&#9208; Pause &amp; Reflect</h4>
+        <p>You've now encountered three distinct approaches to argument. As a future teacher, you won't teach just one &mdash; you'll help students develop a <em>repertoire</em>. Consider: <em>If you were designing a semester-long unit on argumentation, in what order would you introduce these three structures? Why?</em></p>
+      </div>
+    </div>
+  </details>
+
+  <!-- SC STANDARDS -->
+  <details>
+    <summary>South Carolina Standards Addressed</summary>
+    <div class="details-body">
+      <p>The following SC College- and Career-Ready ELA standards are directly addressed through argumentation essay instruction at the English 1 (9th grade) level.</p>
+      <div class="standards-card">
+        <div class="standard-code">ELA.E1.C.1.1 &mdash; Written and Oral Communications</div>
+        <div class="standard-text"><strong>Write arguments to support claims in an analysis of a topic or texts.</strong> When writing:</div>
+        <ol class="standard-indicators">
+          <li>introduce a precise claim(s) and use valid reasoning supported by relevant evidence from a variety of credible sources to demonstrate an understanding of the topic and/or texts;</li>
+          <li>acknowledge and refute at least one counterclaim with relevant evidence; create an organizational structure that establishes clear relationships between claims, counterclaim(s), reasons, and evidence;</li>
+          <li>link the major sections of the text cohesively;</li>
+          <li>establish a tone and style appropriate to the purpose; and</li>
+          <li>provide a concluding statement or section that supports the argument presented.</li>
+        </ol>
+      </div>
+      <div class="standards-card">
+        <div class="standard-code">ELA.E1.C.4.1 &mdash; Grammar &amp; Conventions</div>
+        <div class="standard-text"><strong>Use the rules of and make intentional decisions about standard English grammar and conventions</strong> to write compositions with varied sentence structures, including: knowledge of capitalization rules; use of colons, semicolons with conjunctive adverbs, and hyphens; appropriate verb mood and tone; parallel structure; and revision of fragments, run-ons, and inappropriate shifts.</div>
+      </div>
+      <div class="standards-card">
+        <div class="standard-code">ELA.E1.C.5.1 &mdash; Revision</div>
+        <div class="standard-text"><strong>Improve writing by planning, editing, and considering feedback</strong> from adults and peers and revising to improve clarity and cohesiveness.</div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ESSAY PROMPT -->
+  <details open>
+    <summary>The Essay Prompt</summary>
+    <div class="details-body">
+      <p>Below is the prompt the model essay responds to. Notice that an effective prompt does three things: it states a <strong>clear, arguable question</strong>, it specifies the <strong>genre expectations</strong> (claim, evidence, counterclaim), and it sets <strong>quality standards</strong> (credible sources, reasoning, conventions). When your students design their own essay prompts later in this module, this is the standard to aim for.</p>
+      <div class="prompt-box">
+        <p>Artificial intelligence tools like ChatGPT are becoming part of everyday life, including in schools. Some educators see AI as a powerful tool for personalized learning; others worry it undermines critical thinking and academic integrity.</p>
+        <p style="margin-top: 0.75rem;">In a well-developed argumentative essay, take a position on the following question: <strong>Should schools integrate AI tools into everyday classroom instruction?</strong> Support your claim with evidence from credible sources, acknowledge and refute at least one counterclaim, and explain the reasoning that connects your evidence to your position. Your essay should demonstrate a clear organizational structure, a tone appropriate for an academic audience, and command of standard English conventions.</p>
+        <div class="prompt-notes"><strong>Why this prompt works:</strong> It provides context without dictating a position; it names the specific genre moves students must make (claim, evidence, counterclaim, reasoning, organization, tone, conventions); and it aligns directly with ELA.E1.C.1.1 indicators a&ndash;e.</div>
+      </div>
+      <div class="reflection">
+        <h4>&#9208; Pause &amp; Reflect</h4>
+        <p>Think about prompts you've seen in your own schooling &mdash; or prompts you've been given in this program. How many of them explicitly named the genre moves students were expected to make? How might students benefit from seeing those expectations <em>in the prompt itself</em> rather than discovering them in the rubric after the fact?</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- MODEL ESSAY -->
+  <details>
+    <summary>B-Level Model Essay with Annotations</summary>
+    <div class="details-body">
+      <p>The essay below demonstrates <strong>solid but imperfect</strong> 9th-grade argumentation using the Toulmin framework. Use the toggle buttons to reveal three layers of annotations. Click or tap any highlighted text to see detailed notes.</p>
+      <div class="ann-legend">
+        <span class="legend-title">Annotation key:</span>
+        <span class="legend-item"><span class="legend-swatch genre"></span> Genre Feature</span>
+        <span class="legend-item"><span class="legend-swatch error"></span> Error / Issue</span>
+        <span class="legend-item"><span class="legend-swatch grade"></span> B vs. A Distinction</span>
+      </div>
+      <div class="essay-container">
+        <div class="essay-header">
+          <div class="essay-title-area">
+            <h4>Should AI Be Allowed in Schools?</h4>
+            <div class="essay-meta">9th Grade Argumentation Essay &bull; ~500 words &bull; B-level model</div>
+          </div>
+          <div class="essay-controls">
+            <button class="toggle-btn genre" onclick="toggleAnn('genre-f')" id="btn-genre-f" aria-pressed="false">Genre Features</button>
+            <button class="toggle-btn error" onclick="toggleAnn('error-f')" id="btn-error-f" aria-pressed="false">Errors</button>
+            <button class="toggle-btn grade" onclick="toggleAnn('grade-f')" id="btn-grade-f" aria-pressed="false">B vs. A</button>
+          </div>
+        </div>
+        <div class="essay-body">
+          <p><span class="ann genre-f" tabindex="0"><span class="ann-tip"><span class="tip-label g">Claim</span>The essay opens with a clear, arguable claim &mdash; the central position the writer will defend.</span>Artificial intelligence should be allowed in schools, but only if teachers and students learn how to use it the right way.</span> <span class="ann grade-f" tabindex="0"><span class="ann-tip"><span class="tip-label b">B vs. A</span>The introduction is functional but lacks a compelling hook. An A-level essay would engage the reader with a thought-provoking scenario or statistic before stating the claim.</span>AI tools like ChatGPT are becoming really popular and alot of people have strong opinions about whether they belong in education.</span> <span class="ann error-f" tabindex="0"><span class="ann-tip"><span class="tip-label e">Spelling Error</span>"Alot" should be two words: "a lot." This is a common error at the 9th-grade level.</span>Some people think AI is basicly cheating, but others say it can actually help students learn better.</span> <span class="ann error-f" tabindex="0"><span class="ann-tip"><span class="tip-label e">Spelling</span>"Basicly" should be "basically."</span>This essay will argue that AI should be used in schools as long as there are clear rules and guidelines.</span></p>
+
+          <p><span class="ann genre-f" tabindex="0"><span class="ann-tip"><span class="tip-label g">Grounds / Evidence</span>The writer presents specific data from a credible source (Pew Research). This is the "grounds" element of the Toulmin model.</span>According to a 2024 study by the Pew Research Center, about 26% of high school teachers say they use AI tools in their classrooms on a regular basis.</span> <span class="ann genre-f" tabindex="0"><span class="ann-tip"><span class="tip-label g">Warrant</span>The writer explains WHY this data supports the claim &mdash; connecting evidence to argument. This is the warrant.</span>This shows that AI is already becoming a normal part of education, and since so many teachers are finding ways to use it, it probably has real benefits for learning.</span> <span class="ann grade-f" tabindex="0"><span class="ann-tip"><span class="tip-label b">B vs. A</span>The warrant is present but weak. "It probably has real benefits" is vague &mdash; an A-level essay would specify what those benefits are.</span>For example, AI can help students brainstorm ideas for essays, check there grammar, and practice solving problems at their own pace.</span> <span class="ann error-f" tabindex="0"><span class="ann-tip"><span class="tip-label e">Homophone Error</span>"There" should be "their." This is a frequently confused homophone (there/their/they're).</span>These are all things that can make students more successful in school.</span></p>
+
+          <p><span class="ann genre-f" tabindex="0"><span class="ann-tip"><span class="tip-label g">Additional Grounds</span>A second body paragraph introduces additional evidence to strengthen the claim.</span>Another reason AI should be allowed in schools is that it can help make learning more fair for everyone.</span> Not every student has access to a tutor or extra help at home. <span class="ann genre-f" tabindex="0"><span class="ann-tip"><span class="tip-label g">Warrant (Equity Argument)</span>This warrant connects to educational equity &mdash; strengthening the argument by appealing to fairness.</span>AI tools can act like a personal tutor that is available 24/7, which means that students who don't have alot of resources can still get help when they need it.</span> <span class="ann error-f" tabindex="0"><span class="ann-tip"><span class="tip-label e">Repeated Error</span>"Alot" appears again &mdash; same error as paragraph 1.</span>A report from the U.S. Department of Education says that AI has the potential to "personalize learning for every student."</span> <span class="ann grade-f" tabindex="0"><span class="ann-tip"><span class="tip-label b">B vs. A</span>The writer cites a credible source but doesn't fully analyze the quote. An A-level essay would explain what "personalize learning" means and why it matters.</span>This evidence makes it clear that AI could really help close the achievement gap if it is used correctly.</span></p>
+
+          <p><span class="ann genre-f" tabindex="0"><span class="ann-tip"><span class="tip-label g">Rebuttal / Counterclaim</span>The writer acknowledges an opposing viewpoint &mdash; required at the English 1 level (ELA.E1.C.1.1b).</span>Some people might argue that AI makes it too easy for students to cheat.</span> <span class="ann genre-f" tabindex="0"><span class="ann-tip"><span class="tip-label g">Response to Counterclaim</span>The writer provides a response, attempting to refute the counterclaim.</span>This is a valid concern, and it's true that some students might use AI to do their work for them instead of actually learning.</span> However, this is not a reason to ban AI entirely. <span class="ann grade-f" tabindex="0"><span class="ann-tip"><span class="tip-label b">B vs. A</span>The counterclaim paragraph is the weakest section. The writer acknowledges the opposing view but doesn't refute it with specific evidence. An A-level response would cite data or draw analogies to other tools (calculators, internet).</span>Instead, schools should teach students about academic integrity and how to use AI as a tool, not a shortcut.</span> <span class="ann error-f" tabindex="0"><span class="ann-tip"><span class="tip-label e">Underdeveloped Reasoning</span>The response relies on assertion rather than evidence. The writer says what schools "should" do but provides no backing.</span>If students understand why using AI to cheat hurts their own learning, they will be more likely to use it responsibly.</span></p>
+
+          <p><span class="ann genre-f" tabindex="0"><span class="ann-tip"><span class="tip-label g">Conclusion</span>The concluding paragraph restates the claim and summarizes key reasons (ELA.E1.C.1.1e).</span>In conclusion, AI should be allowed in schools because it is already being used by many teachers, it can help make education more fair, and it prepares students for a future where AI will be everywhere.</span> <span class="ann error-f" tabindex="0"><span class="ann-tip"><span class="tip-label e">Weak Transition</span>"In conclusion" is formulaic. More sophisticated conclusions synthesize rather than summarize.</span>The key is making sure that students and teachers recieve proper training so that AI is used as a learning tool.</span> <span class="ann error-f" tabindex="0"><span class="ann-tip"><span class="tip-label e">Spelling Error</span>"Recieve" should be "receive" (i before e except after c).</span>Schools that embrace AI with clear guidelines will help their students be more prepared for college and careers in the 21st century.</span> <span class="ann grade-f" tabindex="0"><span class="ann-tip"><span class="tip-label b">B vs. A</span>The conclusion is adequate but formulaic. An A-level conclusion would leave the reader with a broader implication or forward-looking vision.</span></p>
+        </div>
+      </div>
+
+      <div class="self-check" id="sc2">
+        <div class="self-check-header">
+          <div class="self-check-icon">&#10003;</div>
+          <h4>Self-Check: Identify the Toulmin Element</h4>
+        </div>
+        <p class="sc-question">In the model essay, the writer states: <em>"This shows that AI is already becoming a normal part of education, and since so many teachers are finding ways to use it, it probably has real benefits for learning."</em> What Toulmin element is this?</p>
+        <div class="sc-options">
+          <button class="sc-option" onclick="checkAnswer(this,'sc2',false)"><strong>A)</strong> Claim &mdash; the writer's main position</button>
+          <button class="sc-option" onclick="checkAnswer(this,'sc2',false)"><strong>B)</strong> Grounds &mdash; the evidence or data</button>
+          <button class="sc-option" onclick="checkAnswer(this,'sc2',true)"><strong>C)</strong> Warrant &mdash; the reasoning connecting evidence to claim</button>
+          <button class="sc-option" onclick="checkAnswer(this,'sc2',false)"><strong>D)</strong> Rebuttal &mdash; an opposing viewpoint</button>
+        </div>
+        <div class="sc-feedback correct-fb" id="sc2-correct"><strong>Exactly!</strong> This is a <strong>warrant</strong> &mdash; it explains <em>why</em> the Pew Research data (the grounds) supports the claim. Notice it's also a weak warrant ("probably has real benefits" without specifying them) &mdash; which is part of what makes this a B-level essay.</div>
+        <div class="sc-feedback incorrect-fb" id="sc2-incorrect"><strong>Not quite.</strong> This sentence explains <em>why</em> the evidence supports the claim. It's not the evidence itself (grounds), not the claim (opening position), and not a counterargument. This is a <strong>warrant</strong> &mdash; the reasoning that connects evidence to claim. It's the Toulmin element students most often leave out.</div>
+      </div>
+
+      <div class="reflection">
+        <h4>&#9208; Pause &amp; Reflect</h4>
+        <p>What is the <em>most impactful</em> difference between a B-level and an A-level argumentation essay? Is it about fewer errors, or something deeper &mdash; the quality of reasoning, the strength of warrants, the sophistication of the counterclaim response?</p>
+        <p><em>Keep this in mind as you think about how your own instruction might scaffold students toward that next level.</em></p>
+      </div>
+    </div>
+  </details>
+
+  <!-- RUBRIC -->
+  <details>
+    <summary>Standards-Aligned Rubric</summary>
+    <div class="details-body">
+      <p>This rubric aligns with ELA.E1.C.1.1 and evaluates the argumentation elements your students should demonstrate.</p>
+      <div class="rubric-wrap">
+        <table class="rubric">
+          <thead><tr><th>Criterion</th><th>Exemplary (A)</th><th>Proficient (B)</th><th>Developing (C)</th><th>Beginning (D/F)</th></tr></thead>
+          <tbody>
+            <tr><td>Claim<br><span style="font-weight:400;font-size:0.75rem;">(E1.C.1.1a)</span></td><td>Precise, arguable claim with clear qualifications; compellingly introduced</td><td>Clear, arguable claim that establishes a position; adequate introduction</td><td>Claim is present but vague, overly broad, or buried</td><td>No identifiable claim, or claim is a statement of fact</td></tr>
+            <tr><td>Evidence &amp; Reasoning<br><span style="font-weight:400;font-size:0.75rem;">(E1.C.1.1a)</span></td><td>Multiple credible sources with specific data; warrants clearly explain how evidence supports claims</td><td>Credible evidence present; warrants attempted but may be vague or incomplete</td><td>Limited or generic evidence; warrants missing or rely on assumptions</td><td>Little or no evidence; claims are unsupported assertions</td></tr>
+            <tr><td>Counterclaim &amp; Rebuttal<br><span style="font-weight:400;font-size:0.75rem;">(E1.C.1.1b)</span></td><td>Counterclaim acknowledged and refuted with specific evidence; response strengthens original argument</td><td>Counterclaim acknowledged; response present but relies on assertion rather than evidence</td><td>Counterclaim mentioned but not meaningfully addressed</td><td>No counterclaim acknowledged; one perspective only</td></tr>
+            <tr><td>Organization &amp; Cohesion<br><span style="font-weight:400;font-size:0.75rem;">(E1.C.1.1b&ndash;c)</span></td><td>Logical structure with sophisticated transitions linking claims, evidence, and counterclaims</td><td>Clear structure; transitions present but sometimes formulaic</td><td>Some organization but paragraphs lack focus; basic transitions</td><td>No clear organizational pattern; ideas disjointed</td></tr>
+            <tr><td>Tone &amp; Style<br><span style="font-weight:400;font-size:0.75rem;">(E1.C.1.1d)</span></td><td>Consistently academic tone; precise word choice; confident voice</td><td>Generally appropriate tone with occasional informality; adequate word choice</td><td>Inconsistent tone; frequently informal; limited vocabulary</td><td>Inappropriate tone; word choice impedes understanding</td></tr>
+            <tr><td>Conventions<br><span style="font-weight:400;font-size:0.75rem;">(E1.C.4.1)</span></td><td>Virtually error-free; varied sentence structures demonstrate command of conventions</td><td>Minor errors that don't impede meaning; some variety in sentence structure</td><td>Errors frequent enough to distract; limited sentence variety</td><td>Errors pervasive and significantly impede comprehension</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="self-check" id="sc3">
+        <div class="self-check-header">
+          <div class="self-check-icon">&#10003;</div>
+          <h4>Self-Check: Rubric Application</h4>
+        </div>
+        <p class="sc-question">Based on the model essay and this rubric, which criterion represents the biggest gap between the model essay's B-level performance and A-level work?</p>
+        <div class="sc-options">
+          <button class="sc-option" onclick="checkAnswer(this,'sc3',false)"><strong>A)</strong> Claim &mdash; the essay doesn't state a clear position</button>
+          <button class="sc-option" onclick="checkAnswer(this,'sc3',true)"><strong>B)</strong> Counterclaim &amp; Rebuttal &mdash; the response lacks specific evidence</button>
+          <button class="sc-option" onclick="checkAnswer(this,'sc3',false)"><strong>C)</strong> Conventions &mdash; too many spelling errors</button>
+          <button class="sc-option" onclick="checkAnswer(this,'sc3',false)"><strong>D)</strong> Organization &mdash; the essay doesn't follow a logical structure</button>
+        </div>
+        <div class="sc-feedback correct-fb" id="sc3-correct"><strong>Exactly right!</strong> The model essay has a clear claim and decent evidence, but its counterclaim response is the weakest element &mdash; the writer acknowledges the opposing view but responds with assertion rather than evidence. Moving from B to A in argumentation often hinges on the quality of the rebuttal.</div>
+        <div class="sc-feedback incorrect-fb" id="sc3-incorrect"><strong>Take another look.</strong> The essay does have a clear claim and logical structure, and while there are convention errors, they're minor. The biggest gap is in <strong>Counterclaim &amp; Rebuttal</strong>: the writer acknowledges the opposing view but doesn't refute it with specific evidence. This is often the hardest skill for developing writers.</div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 4-WEEK PLAN -->
+  <details>
+    <summary>4-Week Scaffolded Instruction Plan</summary>
+    <div class="details-body">
+      <p>This plan uses the <strong>structured process approach</strong>: moving from accessible, low-stakes activities toward complex, independent argumentation. Each week builds on the previous one. The activities follow the instructional framework in Smagorinsky et al., adapted for a Toulmin-based argumentation unit at the English 1 level.</p>
+
+      <details open>
+        <summary><span class="summary-badge">Week 1</span> Gateway Activity: Making Evidence-Based Claims</summary>
+        <div class="details-body">
+          <h4>Learning Goals</h4>
+          <ul><li>Examine a body of information and draw logical conclusions about patterns</li><li>Write a coherent paragraph that expresses a claim and supports it by citing relevant data</li></ul>
+          <h4>Activities</h4>
+          <ul><li><strong>Data collection activity:</strong> Students generate their own data set (survey, poll, or classroom investigation) and organize results visually</li><li><strong>Claim-from-data practice:</strong> Students examine their data, identify patterns, and write a one-sentence claim</li><li><strong>Warrant workshop:</strong> Using a guided worksheet, students practice explaining <em>why</em> specific data supports their claim (sentence starters: "due to," "since," "in view of the fact that")</li><li><strong>Model paragraph:</strong> Teacher models think-aloud composing of an evidence-based paragraph; students write their own</li></ul>
+          <h4>Formative Check</h4>
+          <ul><li>Peer review: Does the paragraph include a claim, data, and a warrant?</li></ul>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="summary-badge">Week 2</span> Arguing in Favor of a Choice Using Criteria</summary>
+        <div class="details-body">
+          <h4>Learning Goals</h4>
+          <ul><li>Develop and apply evaluation criteria to an open-ended problem</li><li>Write a paragraph justifying a choice based on criteria and evidence</li></ul>
+          <h4>Activities</h4>
+          <ul><li><strong>Criteria development:</strong> Small groups collaboratively generate evaluation criteria for a problem (e.g., selecting a school mascot, choosing a community project)</li><li><strong>Criteria application:</strong> Students evaluate multiple options against class-generated criteria, citing specific features as evidence</li><li><strong>Think-aloud modeling:</strong> Teacher demonstrates composing a justified recommendation, showing internal questioning: "Why would I say that? Why does this matter?"</li><li><strong>Individual writing:</strong> Students write a thorough, logical paragraph defending their choice</li></ul>
+          <h4>Formative Check</h4>
+          <ul><li>Class discussion: Students present choices and respond to peer questions challenging their reasoning</li></ul>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="summary-badge">Week 3</span> Complex Argumentation with Counterclaims</summary>
+        <div class="details-body">
+          <h4>Learning Goals</h4>
+          <ul><li>Apply argumentation to a complex, multi-faceted problem</li><li>Anticipate and address counterclaims in writing</li><li>Write a multi-paragraph argument with claim, evidence, counterclaim, and conclusion</li></ul>
+          <h4>Activities</h4>
+          <ul><li><strong>Complex problem:</strong> Students receive a scenario requiring them to match data with criteria and make defensible recommendations</li><li><strong>Small-group deliberation:</strong> Groups discuss, debate, and negotiate positions &mdash; disagreements force students to anticipate counterarguments</li><li><strong>Structured note-taking:</strong> Graphic organizer mapping claim &rarr; evidence &rarr; warrant &rarr; counterclaim &rarr; response</li><li><strong>Coordinating conjunctions minilesson:</strong> Brief instruction on using transitional language (however, therefore, moreover) to connect ideas</li><li><strong>Draft writing:</strong> Students compose a multi-paragraph argument addressed to a specific audience</li></ul>
+          <h4>Formative Check</h4>
+          <ul><li>Peer edit: (1) claim, data, warrant present? (2) counterclaim addressed? (3) conventions</li></ul>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="summary-badge">Week 4</span> Independent Argumentation Essay</summary>
+        <div class="details-body">
+          <h4>Learning Goals</h4>
+          <ul><li>Independently produce a complete argumentation essay on an assigned or self-selected topic</li><li>Demonstrate command of all Toulmin elements: claim, grounds, warrant, backing, rebuttal, response</li><li>Apply revision strategies based on peer and teacher feedback</li></ul>
+          <h4>Activities</h4>
+          <ul><li><strong>Topic selection and research:</strong> Students select or receive an arguable topic and gather evidence from credible sources</li><li><strong>Planning:</strong> Students complete a Toulmin argument map before drafting</li><li><strong>Drafting:</strong> Full argumentation essay (introduction with claim, body paragraphs with evidence and warrants, counterclaim/rebuttal paragraph, conclusion)</li><li><strong>Peer review workshop:</strong> Using the standards-aligned rubric, peers evaluate each other's essays and provide written feedback</li><li><strong>Revision and final draft:</strong> Students revise based on feedback, edit for conventions, and submit</li></ul>
+          <h4>Summative Assessment</h4>
+          <ul><li>Final essay evaluated using the standards-aligned rubric</li><li>Student reflection: What was challenging about anticipating counterarguments? How did peer feedback change your essay?</li></ul>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <!-- FINAL REFLECTION -->
+  <div class="reflection" style="margin-top: 2rem;">
+    <h4>&#9208; Final Reflection</h4>
+    <p>You've explored three argument structures, studied an annotated model essay, examined a standards-aligned rubric, and reviewed a 4-week scaffolded plan grounded in the structured process approach.</p>
+    <p>As you move forward, think about: <em>Which argument structure would your future students find most challenging &mdash; and most rewarding &mdash; to learn? How might you adapt the 4-week plan for the specific grade level and context you plan to teach in?</em></p>
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.flip-card').forEach(function(card){
+  function flip(){card.classList.toggle('flipped');}
+  card.addEventListener('click',flip);
+  card.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}
+  });
+});
+function toggleAnn(cls){
+  var btn=document.getElementById('btn-'+cls);
+  var anns=document.querySelectorAll('.ann.'+cls);
+  var active=btn.classList.contains('active');
+  btn.classList.toggle('active');
+  btn.setAttribute('aria-pressed',!active);
+  anns.forEach(function(a){a.classList.toggle('vis',!active);});
+}
+document.querySelectorAll('.ann').forEach(function(ann){
+  ann.addEventListener('mouseenter',function(){
+    var tip=this.querySelector('.ann-tip');
+    if(!tip)return;
+    tip.style.left='50%';tip.style.right='auto';tip.style.transform='translateX(-50%)';
+    var rect=tip.getBoundingClientRect();
+    if(rect.left<8){tip.style.left='0';tip.style.transform='none';}
+    else if(rect.right>window.innerWidth-8){tip.style.left='auto';tip.style.right='0';tip.style.transform='none';}
+  });
+});
+function checkAnswer(btn,quizId,isCorrect){
+  var quiz=document.getElementById(quizId);
+  var options=quiz.querySelectorAll('.sc-option');
+  options.forEach(function(o){o.classList.add('disabled');o.disabled=true;});
+  if(isCorrect){btn.classList.add('correct');document.getElementById(quizId+'-correct').classList.add('show');}
+  else{btn.classList.add('incorrect');document.getElementById(quizId+'-incorrect').classList.add('show');}
+}
+</script>
+
+</body>
+</html>
